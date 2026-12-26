@@ -1,0 +1,21 @@
+name: Validate Chuanzi Corpus & Skill Sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate corpus JSON and generated skill docs
+        run: python scripts/validate_corpus.py --check-sync
+      - name: Smoke test CLI & inspiration picker
+        run: |
+          python scripts/chuanzi_cli.py stats
+          python skills/chuanzi-writer/scripts/pick_inspiration.py --intensity 3 --seed 42

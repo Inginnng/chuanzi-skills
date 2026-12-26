@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chuanzi Corpus Entry Schema",
+  "description": "Schema reference for corpus/memes.json and corpus/templates.json in chuanzi-skills.",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "tags"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "required": ["version", "updated_at", "items"]
+}
