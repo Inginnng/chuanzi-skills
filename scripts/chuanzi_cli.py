@@ -28,6 +28,10 @@ def save_json(name: str, data: dict) -> None:
 
 
 def cmd_stats(_: argparse.Namespace) -> int:
+    comments = load_json("comments.json")
+    videos = {s["url"].split("#")[0] for s in comments["sources"].values()}
+    print(f"Scenes:    {len(comments['items'])} (updated {comments['updated_at']})")
+    print(f"Fieldwork: {len(comments['sources'])} notes from {len(videos)} videos")
     memes = load_json("memes.json")
     templates = load_json("templates.json")
     lexicon = load_json("lexicon.json")
@@ -44,6 +48,19 @@ def cmd_search(args: argparse.Namespace) -> int:
 
     print(f"=== Search: {args.query} ===")
     hits = 0
+    comments = load_json("comments.json")
+    for item in comments["items"]:
+        if q not in json.dumps(item, ensure_ascii=False).lower():
+            continue
+        hits += 1
+        print(f"[{item['mode']} · {item['topic']}] {item['scene']}  ({', '.join(item['sources'])})")
+        for line in item["lines"]:
+            print("  > " + line.replace("\n", "\n    "))
+    for key, source in comments["sources"].items():
+        if q == key.lower() or q in (source["title"] + source["note"]).lower():
+            hits += 1
+            print(f"[观察 {key}] {source['title']}  {source['url']}")
+            print(f"  {source['note']}")
     for m in memes:
         blob = json.dumps(m, ensure_ascii=False).lower()
         if q in blob:
@@ -120,7 +137,7 @@ def main() -> int:
 
     sub.add_parser("stats", help="查看文案库统计")
 
-    p_search = sub.add_parser("search", help="按关键词搜索梗或模板")
+    p_search = sub.add_parser("search", help="按关键词或观察编号搜索文案、原楼、梗和模板")
     p_search.add_argument("query", help="搜索词（如 康神 / 以下犯上 / 挑战者 / 理中客）")
 
     p_rand = sub.add_parser("random", help="随机抽签一组热梗+模板灵感")

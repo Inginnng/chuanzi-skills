@@ -1,127 +1,85 @@
-# 🌶️ chuanzi-skills — 中文互联网「串子文学」文案库 & Agent Skill
+# 串子写手 · chuanzi-writer
 
-> **先串带动后串，最终实现共同串裕。**
+> 先串带动后串，最终实现共同串裕。
+
+[直接翻文案](skills/chuanzi-writer/references/comment-library.md)　·　[回原楼看看](skills/chuanzi-writer/references/field-notes.md)　·　[给 AI 读的 SKILL.md](skills/chuanzi-writer/SKILL.md)　·　[投稿](CONTRIBUTING.md)
+
+**高一赢了高三，领奖合影裁得只剩脑袋。**
+
+> 以下犯上的手势呢
 >
-> 别让你的 AI 还在那儿端着公关腔写“好的，总而言之，希望这能帮到您”了——直接给它挂上这个 Skill，先比一个**以下犯上的手势**，让别的 AI 成为挑战者。
+> ↳ 你把以下裁了啊
 
-[![Validate Corpus](https://github.com/Inginnng/chuanzi-skills/actions/workflows/validate-corpus.yml/badge.svg)](https://github.com/Inginnng/chuanzi-skills/actions/workflows/validate-corpus.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+**第一次报名校赛，抽到卫冕冠军。**
 
-这是一个**持续更新的中文互联网串子文学文案库 + 通用 Agent Skill** 仓库：
-- 📚 **结构化串子文案库（`corpus/`）**：收录「康神开播了（`kskbl`/`zdjd`）」「以下犯上的手势」「你才是挑战者」「何意味」「真没招了」「先串带动后串」「5分钟资深精神股东」「小红书精装阴阳」等热梗词典、流派模板与黑话词库。
-- 🤖 **即插即用 Agent Skill（`skills/chuanzi-writer/`）**：内置**串学五律**、**串度分级（L1–L5）**、**平台语气适配器**（B站 / 抖音 / 贴吧 / 小红书 / 技术开源圈）与**去 AI 味自检表**，兼容 Antigravity、Claude Code、Codex、Cursor 等主流 Agent。
-- 🔄 **单源自动同步（`scripts/`）**：每次往 `corpus/*.json` 加新梗，一条命令即可自动校验并同步更新 Skill 参考文档与总览表。
+> 查了下 校队建队至今没在正赛赢过我们寝室
 
----
+**楼上刚发了 kskbl。**
 
-## 🚀 30 秒让你的 AI 开始串起来
+> zdjd
 
-### 方式一：使用 Agent Skills CLI（通用推荐）
-```bash
-npx skills add Inginnng/chuanzi-skills
-```
+这是一套写中文反串评论的 Agent Skill，也是一座能按场景查的文案库。上面都是试写，通用暗号沿用原来的说法。想要一楼、接楼、弹幕、几个人轮着说，或者一口气写到最后才露馅，都可以直接点。
 
-### 方式二：安装到 Antigravity（全局生效）
-将仓库中的 `skills/chuanzi-writer` 复制或链接到 `~/.gemini/config/skills/chuanzi-writer`：
-
-```powershell
-# Windows PowerShell（克隆仓库后直接建目录联接，以后 git pull 自动同步最新热梗）
-git clone https://github.com/Inginnng/chuanzi-skills.git
-cmd /c mklink /J "$env:USERPROFILE\.gemini\config\skills\chuanzi-writer" "$(Resolve-Path .\chuanzi-skills\skills\chuanzi-writer)"
-```
+## 装给 AI
 
 ```bash
-# macOS / Linux
-git clone https://github.com/Inginnng/chuanzi-skills.git
-mkdir -p ~/.gemini/config/skills
-ln -s "$(pwd)/chuanzi-skills/skills/chuanzi-writer" ~/.gemini/config/skills/chuanzi-writer
+npx skills add Inginnng/chuanzi-skills --skill chuanzi-writer
 ```
 
-### 方式三：安装到 Claude Code / Codex / Cursor
-将 `skills/chuanzi-writer/` 复制或软链接到对应工具的 Skills 目录：
-- **Claude Code**：`~/.claude/skills/chuanzi-writer`（或项目内 `.claude/skills/chuanzi-writer`）
-- **Codex / 通用 `.agents` 规范**：`.agents/skills/chuanzi-writer`
-- **Cursor**：`.cursor/skills/chuanzi-writer`
+也可以[下载仓库](https://github.com/Inginnng/chuanzi-skills/archive/refs/heads/main.zip)，把整个 [chuanzi-writer](skills/chuanzi-writer) 文件夹复制到支持 Agent Skills 的工具目录。Codex 可放在 `~/.codex/skills/`，Claude Code 可放在 `~/.claude/skills/`。保留 `references/`，新开会话试用。写作本身无需 Python，也不依赖平台账号。
 
-安装完成后，直接对你的 AI 说：
-- “用 `chuanzi-writer` 给我写三条吐槽甲方临时改需求的 B 站评论区串子文案，L2 到 L4 各来一条。”
-- “把‘康神开播了’和‘以下犯上的手势’缝进一条开源项目发布文案里，不要有 AI 味。”
-- “写一条小红书温柔阴阳风文案，吐槽某 App 开屏摇一摇广告。”
-
----
-
-## 🗂️ 仓库结构
+### 复制一句试试
 
 ```text
-chuanzi-skills/
-├── corpus/                                # 【文案库源文件】随时更新
-│   ├── memes.json                         # 热梗、暗号与名场面词典
-│   ├── templates.json                     # 多流派文案模板库（L1–L5）
-│   ├── lexicon.json                       # 起手式、括号补刀、收尾词、AI味黑名单
-│   ├── schema.json                        # JSON 结构规范
-│   └── INDEX.md                           # 自动生成的文案库速查总览
-├── skills/
-│   └── chuanzi-writer/                    # 【标准 Agent Skill】
-│       ├── SKILL.md                       # 核心指令：串学五律、L1-L5、工作流、安全边界
-│       ├── references/
-│       │   ├── memes-catalog.md           # 自动同步自 corpus/memes.json
-│       │   ├── templates-library.md       # 自动同步自 corpus/templates.json
-│       │   ├── platform-styles.md         # B站/抖音/贴吧/小红书/技术圈 平台语气适配
-│       │   └── anti-ai-checklist.md       # 去 AI 味诊断表（一眼AI vs 真老串）
-│       └── scripts/
-│           └── pick_inspiration.py        # 轻量抽签脚本：随机组合热梗+模板
-└── scripts/                               # 零依赖 Python 维护工具
-    ├── sync_skill.py                      # 校验并同步 corpus -> INDEX.md & Skill references
-    ├── validate_corpus.py                 # CI 校验脚本（支持 --check-sync）
-    └── chuanzi_cli.py                     # 本地搜索、抽签、一键添加新梗 CLI
+用 $chuanzi-writer 接楼。视频里主播放完狠话就拔了网线，楼上问“不是说你才是挑战者吗”，只回一句。
 ```
 
----
+```text
+用 $chuanzi-writer 写三层。康神开播了，有个机器人不信，另一个真去搜了。别替第三层解释。
+```
 
-## 📖 文案库速览
+```text
+用 $chuanzi-writer 写一条长串。AI 自己说不会串，转头给别的模型评串度，一口气说完。
+```
 
-完整词条请直接查看 **[corpus/INDEX.md](./corpus/INDEX.md)**，当前首批收录涵盖：
+<details>
+<summary>最后一题的试写</summary>
 
-| 类别 | 代表词条 / 流派 |
-| :--- | :--- |
-| **暗号团建** | `康神开播了`（`kskbl` / `zdjd` / `wkzkbl`）、万物皆可查房 |
-| **反差与立 Flag** | `以下犯上的手势`（以下范上）、`你才是挑战者`（会赢的） |
-| **解构与虚无** | `何意味`、`真没招了`、`如绷似串`、`先串带动后串` |
-| **经典人设** | `假路人理中客`、`低级红极端捧杀`、`玩了5分钟的资深精神股东`、`瓦学弟鄙视链`、`小红书精装温柔刀`、`AI 圈特供串子` |
+> 我问它会不会写串子文学 它说不会 我一切窗口发现它在给别的模型标串度 这个三分一眼就看出来在串 那个七分可惜最后一句解释了 我把它那句不会截下来裁掉头像发给它 它说光看这俩字不好判断 得看这人后面干了什么 我把标注表发过去 它说十分 我说理由呢 它说解释了就七分了
 
----
+</details>
 
-## 🛠️ 日常更新与本地 CLI
+## 去哪看的
 
-本仓库所有脚本仅依赖 Python 3.8+ 标准库，零第三方依赖：
+首轮于 2026 年 12 月 26 日整理，入库观察来自 B 站和抖音各 13 个视频。B 站读了公开主评和楼中楼，抖音读了原视频页面实际显示的「全部评论」区域。旧切片用来理解上下文，近期视频用来看变化。只记录能看见的内容，不推断账号身份或全网热度。
+
+| 看哪一楼 | 里面发生了什么 | 怎么用 |
+| --- | --- | --- |
+| [B 站 · 康康采访](https://www.bilibili.com/video/BV1rnfZYDE8J/#reply292239711776) | 同龄人变成武陵人，楼下开始接课文 | 谐音换完，让后半句在新场景里成立 |
+| [抖音 · 等开播切片](https://www.douyin.com/video/7710595972115784616) | 有人催说词，也有人只报进度 | 标题说过的话，可以整条都不说 |
+| [抖音 · 拍照姿势](https://www.douyin.com/video/7656190420019619814) | 有人认真挑出没比手势这件事 | 动作缺席也能接 |
+| [B 站 · AI 反串比赛](https://www.bilibili.com/video/BV1DXJe6YEE9/#reply317344770817) | 一句质疑排序的主评，被楼下当成人工组选手 | 把看比赛的人写进比赛 |
+| [抖音 · 康康混剪](https://www.douyin.com/video/7646001294301220106) | 有人分条按辈分配梗，也有人一口气写成长串 | 要串很多句，就给它们一个共同的人或场面 |
+
+[原楼观察](skills/chuanzi-writer/references/field-notes.md)保留链接、日期和匿名概述。[场景文案](skills/chuanzi-writer/references/comment-library.md)是按这些接法写的新段子，每组旁边的 B、D 编号可以回查。评论排序会变，部分原楼可能需要登录才能看到。仓库不收录整楼原文、评论者账号或头像。
+
+## 自己找一句
+
+[全部目录](corpus/INDEX.md)　·　[词条和暗号](skills/chuanzi-writer/references/memes-catalog.md)　·　[句式模板](skills/chuanzi-writer/references/templates-library.md)　·　[机器可读文案](corpus/comments.json)
+
+克隆仓库后可用 Python 3.10 或更高版本运行以下命令，脚本只用标准库。
 
 ```bash
-# 1. 查看文案库统计
+python scripts/chuanzi_cli.py search 手势
+python scripts/chuanzi_cli.py search B08
 python scripts/chuanzi_cli.py stats
-
-# 2. 搜索已有梗或模板
-python scripts/chuanzi_cli.py search 康神
-
-# 3. 随机抽签一组灵感（支持 --intensity 1..5）
 python scripts/chuanzi_cli.py random --intensity 3
-
-# 4. 校验并同步 corpus/*.json 到 INDEX.md 和 Skill references/
-python scripts/sync_skill.py
-python scripts/validate_corpus.py --check-sync
 ```
 
-> 欢迎提交 Issue 或 PR 投稿最新热梗、经典模板与神级语录！详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+## 更新
 
----
+先读公开评论，再写观察和新文案。没看到新接法就不凑数。文案库和 Skill 的参考页从同一份数据生成，提交后 [GitHub Actions](https://github.com/Inginnng/chuanzi-skills/actions/workflows/validate-corpus.yml) 检查两边是否一致。欢迎带原视频和上下文来[投稿](CONTRIBUTING.md)。
 
-## ⚠️ 玩梗红线
+玩梗可以拿自己的操作、作品和公开场面开玩笑。别把臆测写成当事人黑料，也别组织刷屏。这个 Skill 只写稿，不会替你发评论。
 
-串子文学的精髓是**幽默解构、反差自嘲与赛博整活**：
-- 请仅用于娱乐创作、公共文化梗二创、产品/技术自嘲与无伤大雅的幽默互动。
-- **严禁**用于针对普通个人的网络暴力、人肉开盒、恶意诽谤或违法违规引战。乐子可以整，底线不能穿。
-
----
-
-## 📄 License
-
-[MIT](./LICENSE) — 随便 Fork，随便串，先串带动后串。
+[MIT](LICENSE) · 原视频与评论的权利归各自权利人。

@@ -15,7 +15,11 @@ jobs:
           python-version: "3.11"
       - name: Validate corpus JSON and generated skill docs
         run: python scripts/validate_corpus.py --check-sync
-      - name: Smoke test CLI & inspiration picker
+      - name: Check the CLI and compare installed and in-repo skills
         run: |
           python scripts/chuanzi_cli.py stats
-          python skills/chuanzi-writer/scripts/pick_inspiration.py --intensity 3 --seed 42
+          python scripts/chuanzi_cli.py search B08
+          cp -R skills/chuanzi-writer "$RUNNER_TEMP/chuanzi-writer"
+          python skills/chuanzi-writer/scripts/pick_inspiration.py --intensity 3 --platform douyin --seed 42 > "$RUNNER_TEMP/repo.json"
+          python "$RUNNER_TEMP/chuanzi-writer/scripts/pick_inspiration.py" --intensity 3 --platform douyin --seed 42 > "$RUNNER_TEMP/installed.json"
+          diff -u "$RUNNER_TEMP/repo.json" "$RUNNER_TEMP/installed.json"

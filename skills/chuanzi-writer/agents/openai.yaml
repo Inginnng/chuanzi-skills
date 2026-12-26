@@ -1,0 +1,4 @@
+interface:
+  display_name: "串子写手"
+  short_description: "看懂视频现场和上一楼，写中文反串评论、暗号接龙与串子小作文"
+  default_prompt: "用 $chuanzi-writer 接一下楼上这句「校队建队以来从没赢过我们寝室」，只回一句。"

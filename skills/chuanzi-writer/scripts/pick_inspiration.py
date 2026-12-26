@@ -38,9 +38,19 @@ def _parse_markdown_items(md_path: Path) -> list[dict[str, Any]]:
             continue
         title = lines[0].strip()
         body = "\n".join(lines[1:]).strip()
-        level_match = re.search(r"L(\d)", body)
-        intensity = int(level_match.group(1)) if level_match else 3
-        items.append({"title": title, "intensity": intensity, "summary": body[:240]})
+        fields = dict(re.findall(r"\*\*([^*]+)\*\*[：　]([^｜\n]*)", body))
+        platforms = fields.get("平台") or fields.get("适配平台", "")
+        item = {
+            "title": title,
+            "intensity": int(fields["串度"].strip(" `L")),
+            "platforms": [p.strip() for p in platforms.split(",")],
+        }
+        quotes = re.findall(r"^  > (.+)$", body, re.MULTILINE)
+        if "流派" in fields:
+            item.update(archetype=fields["流派"].strip(), template=quotes[0], example=quotes[1])
+        else:
+            item.update(vibe=fields["核心气质"].strip(), examples=quotes)
+        items.append(item)
     return items
 
 
@@ -55,7 +65,12 @@ def load_data() -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, A
     refs_dir = Path(__file__).resolve().parents[1] / "references"
     memes = _parse_markdown_items(refs_dir / "memes-catalog.md")
     templates = _parse_markdown_items(refs_dir / "templates-library.md")
-    return memes, templates, {}
+    catalog = (refs_dir / "memes-catalog.md").read_text(encoding="utf-8")
+    lexicon = {}
+    for key, label in (("openers", "起手式"), ("parentheticals", "括号补刀"), ("closers", "收尾词")):
+        line = next((s for s in catalog.splitlines() if s.startswith(f"- **{label}**")), "")
+        lexicon[key] = re.findall(r"`([^`]+)`", line)
+    return memes, templates, lexicon
 
 
 def main() -> int:
@@ -72,14 +87,18 @@ def main() -> int:
     memes, templates, lexicon = load_data()
 
     def match(item: dict[str, Any]) -> bool:
-        if args.intensity and item.get("intensity") and abs(item["intensity"] - args.intensity) > 1:
+        if args.intensity and item["intensity"] != args.intensity:
             return False
         if args.platform and item.get("platforms") and args.platform not in item["platforms"]:
             return False
         return True
 
-    filtered_memes = [m for m in memes if match(m)] or memes
-    filtered_templates = [t for t in templates if match(t)] or templates
+    filtered_memes = [m for m in memes if match(m)]
+    filtered_templates = [t for t in templates if match(t)]
+    if args.count < 1:
+        parser.error("--count must be positive")
+    if not filtered_memes and not filtered_templates:
+        parser.error("没有匹配项，请放宽平台或等级条件")
 
     picked_memes = random.sample(filtered_memes, k=min(args.count, len(filtered_memes)))
     picked_template = random.choice(filtered_templates) if filtered_templates else None
