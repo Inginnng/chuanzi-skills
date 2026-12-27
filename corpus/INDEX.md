@@ -2,7 +2,7 @@
 
 # 串子文案库
 
-先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（86 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（100 条）。
+先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（89 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（101 条）。
 
 [热梗用法](../skills/chuanzi-writer/references/memes-catalog.md) · [句式模板](../skills/chuanzi-writer/references/templates-library.md) · [投稿与更新](../CONTRIBUTING.md)
 

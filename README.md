@@ -4,15 +4,19 @@
 
 [直接翻文案](skills/chuanzi-writer/references/comment-library.md)　·　[回原楼看看](skills/chuanzi-writer/references/field-notes.md)　·　[给 AI 读的 SKILL.md](skills/chuanzi-writer/SKILL.md)　·　[投稿](CONTRIBUTING.md)
 
-[AI 重建了 UP 主的招牌动作「眩晕瘫坐」。](https://www.bilibili.com/video/BV1esCkzMEZw/)想在评论区劝劝大家。
+[《出师表》，但诸葛亮在用 GPT。](https://www.bilibili.com/video/BV1ZNCwzfEcE/#reply326457331136)楼上扮刘禅，说自己要睡了，明早起来要看北伐结果。
 
-> 以后要晕关起门来晕，别再给它喂数据了
+> 第二天一看，是否允许相父访问蜀汉以外的目录？
 
-[新模型发布，有人发誓自己一直是十年老粉，从来没骂过它。](https://www.bilibili.com/video/BV1V4yAztEpq/#reply322999868753)回他一句。
+[模型通关 Minecraft。](https://www.bilibili.com/video/BV1NgyuzYEQZ/#reply327105046976)楼上说碳基小模型通关只消耗了两个馒头。
 
-> 哥你骂防御龙那条也删一下，我在底下补充了六点
+> 预训练一句不提是吧
 
-两句都是没发出去的试写。第二条来自没加载 Skill 的那组。[看同一批题在旧版、不加载、精简版下各写成什么样](corpus/2026-12-27-skill-test.md)。
+[她可能不会秒回，但是……](https://www.bilibili.com/video/BV1Wc536GEKr/#reply302482972720)楼上喊了声「康神开播了」。
+
+> 真的假的
+
+三条依次是试写、改稿和固定接龙。[看同一批题加载旧提示词、不加载 Skill、加载精简提示词时各写成什么样](corpus/2026-12-27-skill-test.md)。
 
 给一个视频，默认看完热评写一条新主评。想接哪一楼就把那句话贴过来。也可以点固定句式、装傻反串、弹幕、长串和改稿。
 
@@ -46,7 +50,7 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-writer
 
 ## 去哪看的
 
-从 2026 年 12 月 26 日起整理。12 月 27 日做了[先写再看的测试](corpus/2026-12-27.md)，随后重看热评和楼中楼。最近一轮考察了 15 条 B 站视频，记下其中 [9 个楼层](skills/chuanzi-writer/references/field-notes.md#b71)。B 站读了公开主评和楼中楼，抖音读了原视频页面实际显示的「全部评论」区域。旧切片用来理解上下文，近期视频用来看变化。只记录能看见的内容，不推断账号身份或全网热度。
+从 2026 年 12 月 26 日起整理。12 月 27 日做了[先写再看的测试](corpus/2026-12-27.md)，随后重看热评和楼中楼。同日又看了 15 条 B 站视频，记下其中 [10 个楼层](skills/chuanzi-writer/references/field-notes.md#b71)。B 站读了公开主评和楼中楼，抖音读了原视频页面实际显示的「全部评论」区域。旧切片用来理解上下文，近期视频用来看变化。只记录能看见的内容，不推断账号身份或全网热度。
 
 | 看哪一楼 | 里面发生了什么 | 怎么用 |
 | --- | --- | --- |
