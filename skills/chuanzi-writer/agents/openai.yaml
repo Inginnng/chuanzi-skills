@@ -1,4 +1,4 @@
 interface:
   display_name: "串子写手"
-  short_description: "套固定句式，装傻唱反调，给中文视频和楼中楼写一句能接的串"
-  default_prompt: "用 $chuanzi-writer 串一句。AI 被要求放绘画过程，现在它真把全过程放出来了。"
+  short_description: "看看热评在聊什么，写自然的主评、接话、套梗和装傻反串"
+  default_prompt: "用 $chuanzi-writer 看看这条视频的热评和回复，顺着大家在聊的事写一句。看不清意思的地方别硬省字。"
