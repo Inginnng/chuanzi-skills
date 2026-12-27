@@ -1,4 +1,4 @@
 interface:
   display_name: "串子写手"
-  short_description: "看看热评在聊什么，写自然的主评、接话、套梗和装傻反串"
-  default_prompt: "用 $chuanzi-writer 看看这条视频的热评和回复，顺着大家在聊的事写一句。看不清意思的地方别硬省字。"
+  short_description: "看懂热评里谁在演，给视频写主评，接梗或装傻反串"
+  default_prompt: "用 $chuanzi-writer 看看这个视频底下的人在玩什么梗，给视频写一条新主评。只给文案。"
