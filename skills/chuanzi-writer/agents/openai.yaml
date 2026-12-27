@@ -1,4 +1,4 @@
 interface:
   display_name: "串子写手"
-  short_description: "看懂视频现场和上一楼，写中文反串评论、暗号接龙与串子小作文"
-  default_prompt: "用 $chuanzi-writer 接一下楼上这句「校队建队以来从没赢过我们寝室」，只回一句。"
+  short_description: "套固定句式，装傻唱反调，给中文视频和楼中楼写一句能接的串"
+  default_prompt: "用 $chuanzi-writer 串一句。AI 被要求放绘画过程，现在它真把全过程放出来了。"

@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updated_at": "2026-12-26",
+  "version": "1.2.0",
+  "updated_at": "2026-12-27",
   "description": "可改写的串子文案骨架。示例均为创作。",
   "items": [
     {
@@ -37,11 +37,11 @@
         "tech"
       ],
       "slots": [
-        "我熟悉的场地细节"
+        "主场"
       ],
-      "template": "遇到我你才是挑战者 {我熟悉的场地细节}",
-      "example": "遇到我你才是挑战者 这球桌哪儿不弹我都知道",
-      "why_it_works": "先把自己放在守擂的位置，后面只说场地。也可以把后半句留到下一楼。",
+      "template": "到了{主场}你才是挑战者",
+      "example": "到了补考你才是挑战者",
+      "why_it_works": "把主场往自己有把握的地方挪。",
       "tags": [
         "你才是挑战者",
         "主场",
@@ -59,12 +59,11 @@
         "xiaohongshu"
       ],
       "slots": [
-        "看过的事",
-        "仅熟人才懂的习惯"
+        "只有老粉才熟的习惯"
       ],
-      "template": "我没{看过的事}啊 他平时{仅熟人才懂的习惯}",
-      "example": "我没关注他啊 他平时换号播都先在大号请假的",
-      "why_it_works": "否认认识和记得清楚挨在一起。别自己点破。",
+      "template": "刚来 今天怎么没{只有老粉才熟的习惯}",
+      "example": "刚来 今天怎么没叹气",
+      "why_it_works": "“今天怎么没”已经露馅。",
       "tags": [
         "路人",
         "露馅",
@@ -106,12 +105,11 @@
         "tech"
       ],
       "slots": [
-        "大决定",
-        "一点参与痕迹"
+        "大决定"
       ],
-      "template": "{大决定}怎么没人通知我 {一点参与痕迹}",
-      "example": "融资这么大事不在群里说一声 我还是最早点在看那批人",
-      "why_it_works": "用参与痕迹交代投入，不必先给自己颁个资深头衔。",
+      "template": "{大决定}问过我吗",
+      "example": "改名问过我吗",
+      "why_it_works": "一条弹幕也算入股。",
       "tags": [
         "股东",
         "用户",
@@ -151,12 +149,11 @@
         "douyin"
       ],
       "slots": [
-        "具体好处",
-        "对传播不利的请求"
+        "泄露地址的东西"
       ],
-      "template": "{具体好处} 能不能{对传播不利的请求}",
-      "example": "店是真的好吃 定位可以只发给我吗",
-      "why_it_works": "好话说的是真心话，舍不得分享也是真的。",
+      "template": "能把{泄露地址的东西}删了吗",
+      "example": "定位能删了吗",
+      "why_it_works": "把喜欢藏在想独占的请求里。",
       "tags": [
         "探店",
         "安利",
@@ -174,12 +171,11 @@
         "douyin"
       ],
       "slots": [
-        "比赛规则",
-        "误入比赛的人"
+        "没报名的人"
       ],
-      "template": "{比赛规则} 那{误入比赛的人}的分算谁的",
-      "example": "说好只测三个模型的 那置顶这哥们的分算谁的",
-      "why_it_works": "把一条现场回复当成比参赛作品更好的答案。对照 B17。",
+      "template": "{没报名的人}也参赛啊",
+      "example": "评委也参赛啊",
+      "why_it_works": "把一句现场回复算进比赛。对照 B17。",
       "tags": [
         "AI",
         "人工组",
@@ -213,12 +209,11 @@
       "id": "gesture-audit",
       "title": "还少一张",
       "archetype": "检查动作",
-      "template": "{照片数}张了 {偏偏没做的动作}呢",
+      "template": "{偏偏没做的动作}呢",
       "slots": [
-        "照片数",
         "偏偏没做的动作"
       ],
-      "example": "九张毕业照了 以下犯上的手势呢",
+      "example": "以下犯上的手势呢",
       "why_it_works": "把一个可选动作当成拍照必修课。对照 D03。",
       "tags": [
         "以下犯上",
@@ -274,6 +269,117 @@
       "platforms": [
         "bilibili",
         "douyin"
+      ]
+    },
+    {
+      "id": "move-proof",
+      "title": "再往前一点",
+      "archetype": "装傻反串",
+      "intensity": 1,
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "tech"
+      ],
+      "slots": [
+        "更早的起点"
+      ],
+      "template": "我说从{更早的起点}开始",
+      "example": "我说从学画开始",
+      "why_it_works": "楼上真给了你要的过程。只说新条件，别复述旧的。见 B31、B46。",
+      "tags": [
+        "绘画",
+        "改口",
+        "抬杠"
+      ]
+    },
+    {
+      "id": "wish-test",
+      "title": "这才算本事",
+      "archetype": "装傻反串",
+      "intensity": 2,
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "tech"
+      ],
+      "slots": [
+        "私事"
+      ],
+      "template": "有本事{私事}",
+      "example": "有本事让我过四级",
+      "why_it_works": "把不服气的话留给自己最想办成的事。见 B24、B48。",
+      "tags": [
+        "AI",
+        "许愿",
+        "激将法"
+      ]
+    },
+    {
+      "id": "switch-units",
+      "title": "故意听错单位",
+      "archetype": "固定句式",
+      "intensity": 3,
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "tech"
+      ],
+      "slots": [
+        "新单位下的追问"
+      ],
+      "template": "{新单位下的追问}",
+      "example": "含运费吗",
+      "why_it_works": "先有没说单位的数字，再看它能不能算成价钱。对照 D14、D15。",
+      "tags": [
+        "装纯",
+        "价格",
+        "接楼"
+      ]
+    },
+    {
+      "id": "not-better-than-me",
+      "title": "就比我擅长的",
+      "archetype": "固定句式",
+      "intensity": 2,
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "tech"
+      ],
+      "slots": [
+        "我的小成绩"
+      ],
+      "template": "不如我吧 我{我的小成绩}",
+      "example": "不如我吧 我小学免过一次暑假作业",
+      "why_it_works": "借用 B22 的句头，别特意解释两件事为什么不能比。",
+      "tags": [
+        "自夸",
+        "AI",
+        "接龙"
+      ]
+    },
+    {
+      "id": "whose-number",
+      "title": "数字大就是强",
+      "archetype": "装傻反串",
+      "intensity": 2,
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "tech"
+      ],
+      "slots": [
+        "另一件东西",
+        "更大的数"
+      ],
+      "template": "{另一件东西}都{更大的数}了",
+      "example": "我家路由器都7了",
+      "why_it_works": "B34、B43 的版本号比大小。选确实带数字的名字，别补计量单位。",
+      "tags": [
+        "错比",
+        "版本号",
+        "接楼"
       ]
     }
   ]

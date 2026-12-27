@@ -2,13 +2,13 @@
 
 # 串子文案库
 
-先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（50 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（33 条）。
+先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（86 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（72 条）。
 
 [热梗用法](../skills/chuanzi-writer/references/memes-catalog.md) · [句式模板](../skills/chuanzi-writer/references/templates-library.md) · [投稿与更新](../CONTRIBUTING.md)
 
-- **热梗词条**　`12` 条（更新于 `2026-12-26`）
-- **文案模板**　`12` 套（更新于 `2026-12-26`）
-- **备选词**　`17` 个
+- **热梗词条**　`16` 条（更新于 `2026-12-27`）
+- **文案模板**　`17` 套（更新于 `2026-12-27`）
+- **备选词**　`24` 个
 
 ## 一、热梗与暗号速查表
 
@@ -26,6 +26,10 @@
 | `tong-ling-ren` | 都是同龄人 | `L3` | 同龄人 / 降维打击 / 铜陵人 | 同龄人, 降维打击, 铜陵人 |
 | `dong-ni-yi-si` | 懂你意思 | `L2` | 懂你意思 / 作者回复 / 复读 | 懂你意思, 作者回复, 复读 |
 | `ren-gong-zu` | 人工组 | `L3` | 人工组 / 人工队 / AI反串 | 人工组, 人工队, AI反串 |
+| `tan-zuo-xuan-yun` | 瘫坐眩晕 | `L3` | 眩晕瘫坐 / 震惊瘫坐 / 原子弹 | AI, 瘫坐眩晕, 开场 |
+| `low-hanging-fruit` | 低垂果实 | `L2` | 低垂的果实 / 许愿 / 激将法 | AI, 装傻, 反对, 数学 |
+| `bu-ru-wo` | 不如我吧 | `L2` | 不如我 / 我也会 | 反串, 接龙, 装纯 |
+| `pin-shi-kuai` | 拼尸块 | `L1` | 拼图论 / 拼石块 / 没灵魂 | AI, 绘画, 装傻, 概率预测 |
 
 ## 二、多流派模板速查表
 
@@ -43,10 +47,15 @@
 | `gesture-audit` | 还少一张 | 检查动作 | `L3` | bilibili, douyin |
 | `wrong-scale` | 只纠正量级 | 反向纠错 | `L2` | bilibili, douyin |
 | `score-log` | 按比分改口 | 长串 | `L4` | bilibili, douyin |
+| `move-proof` | 再往前一点 | 装傻反串 | `L1` | bilibili, douyin, tech |
+| `wish-test` | 这才算本事 | 装傻反串 | `L2` | bilibili, douyin, tech |
+| `switch-units` | 故意听错单位 | 固定句式 | `L3` | bilibili, douyin, tech |
+| `not-better-than-me` | 就比我擅长的 | 固定句式 | `L2` | bilibili, douyin, tech |
+| `whose-number` | 数字大就是强 | 装傻反串 | `L2` | bilibili, douyin, tech |
 
 ## 三、备选词
 
-`kskbl` · `zdjd` · `wkzkbl` · `以下犯上的手势` · `以下范上` · `你才是挑战者` · `都是同龄人` · `武陵人` · `懂你意思` · `人工组` · `先串带动后串` · `何意味` · `真没招了` · `查成分` · `精神股东` · `小窗` · `会赢的`
+`kskbl` · `zdjd` · `wkzkbl` · `以下犯上的手势` · `以下范上` · `你才是挑战者` · `都是同龄人` · `武陵人` · `懂你意思` · `人工组` · `先串带动后串` · `何意味` · `真没招了` · `查成分` · `精神股东` · `小窗` · `会赢的` · `瘫坐眩晕` · `眩晕瘫坐` · `低垂果实` · `拼尸块` · `概率预测器` · `碳基小模型` · `不如我吧`
 
 ---
 
