@@ -53,17 +53,16 @@ def render_comments(comments: dict) -> str:
         "编号指向[原楼观察](field-notes.md)，原楼的点赞属于网友原话。", "",
     ]
     topics = {}
-    picked = []
+    picked = {"主评": [], "其他位置": []}
     for item in comments["items"]:
         if item.get("feedback"):
-            picked.append(item)
+            picked["主评" if item["mode"] == "主评" else "其他位置"].append(item)
         else:
             topics.setdefault(item["topic"], []).append(item)
-    if picked:
-        lines.extend(["## 读者选稿", ""])
-    for topic, items in [(None, picked), *topics.items()]:
-        if topic:
-            lines.extend([f"## 试写 · {topic}", ""])
+    sections = [(f"读者选稿 · {k}", v) for k, v in picked.items() if v]
+    sections.extend((f"试写 · {k}", v) for k, v in topics.items())
+    for title, items in sections:
+        lines.extend([f"## {title}", ""])
         for item in items:
             refs = " · ".join(f"[{k}](field-notes.md#{k.lower()})" for k in item["sources"])
             status = f" · 读者{item['feedback']}" if item.get("feedback") else ""
