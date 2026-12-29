@@ -29,7 +29,7 @@ def render_field_notes(comments: dict) -> str:
         "抖音在视频页「全部评论」里读到什么就记什么，只把页面明确标出的回复当回复。"
         "排序、登录状态和删评都会影响复查。日期为观察日。", "",
         "这里按梗定向找样本，包含早期素材和近期变体。只说明见过这些用法，不估计流行比例，也无法核实各账号背后是否都是真人。"
-        "笔记是概述，少量短引用于定位。未收录账号、头像或整楼原文。[另看创作示例](comment-library.md)。", "",
+        "笔记是概述，少量短引用于定位。未收录账号、头像或整楼原文。[另看读者选稿和试写](comment-library.md)。", "",
     ]
     for prefix, platform in (("B", "B 站"), ("D", "抖音")):
         entries = [(k, s) for k, s in sources.items() if k.startswith(prefix)]
@@ -49,17 +49,25 @@ def render_comments(comments: dict) -> str:
         "<!-- Generated from corpus/comments.json by scripts/sync_skill.py -->", "",
         "# 串子文案 · 按场景找", "",
         f"共 {len(comments['items'])} 组 · 更新于 {comments['updated_at']}。"
-        "文案为试写，含通用暗号。接龙的每个引用块由不同楼层发言。"
-        "编号链接指向借鉴的[原楼观察](field-notes.md)，不代表网友说过这些成品。", "",
+        "先列读者明确挑出或改过的原句，其他试写单独收在后面。接龙的每个引用块是一层。"
+        "编号指向[原楼观察](field-notes.md)，原楼的点赞属于网友原话。", "",
     ]
     topics = {}
+    picked = []
     for item in comments["items"]:
-        topics.setdefault(item["topic"], []).append(item)
-    for topic, items in topics.items():
-        lines.extend([f"## {topic}", ""])
+        if item.get("feedback"):
+            picked.append(item)
+        else:
+            topics.setdefault(item["topic"], []).append(item)
+    if picked:
+        lines.extend(["## 读者选稿", ""])
+    for topic, items in [(None, picked), *topics.items()]:
+        if topic:
+            lines.extend([f"## 试写 · {topic}", ""])
         for item in items:
             refs = " · ".join(f"[{k}](field-notes.md#{k.lower()})" for k in item["sources"])
-            lines.extend([f"**{item['mode']}**　{item['scene']}　{refs}", ""])
+            status = f" · 读者{item['feedback']}" if item.get("feedback") else ""
+            lines.extend([f"**{item['mode']}{status}**　{item['scene']}　{refs}", ""])
             for line in item["lines"]:
                 lines.extend(["> " + line.replace("\n", "<br>\n> "), ""])
     return "\n".join(lines).rstrip() + "\n"

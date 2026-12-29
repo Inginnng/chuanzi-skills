@@ -156,6 +156,8 @@ def validate_comments(data: dict) -> list[str]:
         ids.add(name)
         if mode not in ("主评", "接楼", "接龙", "长串", "弹幕"):
             errors.append(f"{name}: invalid mode")
+        if "feedback" in item and item["feedback"] not in ("保留", "改稿"):
+            errors.append(f"{name}: feedback must be 保留 or 改稿, or omitted for drafts")
         refs = item.get("sources")
         if not isinstance(refs, list) or not refs or any(not has_text(k) or k not in sources for k in refs):
             errors.append(f"{name}: missing or unknown observation")

@@ -37,12 +37,14 @@ def row(comment: dict) -> dict:
     }
 
 
-def read(video: str, root: str | None = None) -> dict:
+def read(video: str, root: str | None = None, *, roots_only: bool = False) -> dict:
     match = re.search(r"\bBV[A-Za-z0-9]{10}\b", video)
     if not match:
         raise ValueError("请提供 BV 号或含 BV 号的原视频链接")
     if not root and (fragment := re.search(r"#reply(\d+)\b", video)):
         root = fragment[1]
+    if roots_only and root is not None:
+        raise ValueError("--roots-only 只接受视频链接或 BV 号，请去掉 --root 或链接里的 #reply 楼号")
     if root is not None and not re.fullmatch(r"[1-9]\d*", root):
         raise ValueError("楼号应为正整数")
     view = fetch("web-interface/view", bvid=match[0])
@@ -61,15 +63,18 @@ def read(video: str, root: str | None = None) -> dict:
     cursor = data.get("cursor") or {}
     if cursor.get("mode") != 3:
         raise ValueError("未能核对热门排序")
-    result.update(scope="热门排序首批主评和可见回复", pinned=[], comments=[])
+    result.update(scope="热门排序首批主评，已隐藏楼中楼" if roots_only else "热门排序首批主评和可见回复",
+                  pinned=[], comments=[])
     seen = set()
     for group, records in (("pinned", data.get("top_replies")), ("comments", data.get("replies"))):
         for comment in records or []:
             if comment["rpid"] in seen:
                 continue
             seen.add(comment["rpid"])
-            result[group].append(dict(row(comment), url=base+"#reply"+str(comment["rpid"]),
-                                      replies=[row(r) for r in comment.get("replies") or []]))
+            item = dict(row(comment), url=base+"#reply"+str(comment["rpid"]))
+            if not roots_only:
+                item["replies"] = [row(r) for r in comment.get("replies") or []]
+            result[group].append(item)
     if not seen:
         raise ValueError("没有读到公开评论正文")
     return result
@@ -79,9 +84,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video", help="BV 号或原视频链接，含 #reply 楼号时直接读该楼")
     parser.add_argument("--root", help="指定主楼编号，展开首批回复")
+    parser.add_argument("--roots-only", action="store_true", help="回楼盲测时只显示置顶和热门主评，隐藏楼中楼")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        print(json.dumps(read(args.video, args.root), ensure_ascii=False, indent=2))
+        print(json.dumps(read(args.video, args.root, roots_only=args.roots_only), ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"无法读取评论，改看原页面或说明缺失。{exc}\n")

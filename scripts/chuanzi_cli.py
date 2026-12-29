@@ -53,7 +53,8 @@ def cmd_search(args: argparse.Namespace) -> int:
         if q not in json.dumps(item, ensure_ascii=False).lower():
             continue
         hits += 1
-        print(f"[{item['mode']} · {item['topic']}] {item['scene']}  ({', '.join(item['sources'])})")
+        status = "读者" + item["feedback"] if item.get("feedback") else "试写"
+        print(f"[{status} · {item['mode']} · {item['topic']}] {item['scene']}  ({', '.join(item['sources'])})")
         for line in item["lines"]:
             print("  > " + line.replace("\n", "\n    "))
     for key, source in comments["sources"].items():

@@ -2,11 +2,11 @@
 
 # 串子文案库
 
-先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（89 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（101 条）。
+先看 [按场景找文案](../skills/chuanzi-writer/references/comment-library.md)（89 组）和 [原楼观察](../skills/chuanzi-writer/references/field-notes.md)（124 条）。
 
 [热梗用法](../skills/chuanzi-writer/references/memes-catalog.md) · [句式模板](../skills/chuanzi-writer/references/templates-library.md) · [投稿与更新](../CONTRIBUTING.md)
 
-- **热梗词条**　`16` 条（更新于 `2026-12-27`）
+- **热梗词条**　`16` 条（更新于 `2026-12-29`）
 - **文案模板**　`17` 套（更新于 `2026-12-27`）
 - **备选词**　`24` 个
 

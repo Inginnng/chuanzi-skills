@@ -2,7 +2,7 @@
 
 > 先串带动后串，最终实现共同串裕。
 
-[直接翻文案](skills/chuanzi-writer/references/comment-library.md)　·　[回原楼看看](skills/chuanzi-writer/references/field-notes.md)　·　[给 AI 读的 SKILL.md](skills/chuanzi-writer/SKILL.md)　·　[投稿](CONTRIBUTING.md)
+[读者选稿和试写](skills/chuanzi-writer/references/comment-library.md)　·　[回原楼看看](skills/chuanzi-writer/references/field-notes.md)　·　[给 AI 读的 SKILL.md](skills/chuanzi-writer/SKILL.md)　·　[投稿](CONTRIBUTING.md)
 
 [《出师表》，但诸葛亮在用 GPT。](https://www.bilibili.com/video/BV1ZNCwzfEcE/#reply326457331136)楼上扮刘禅，说自己要睡了，明早起来要看北伐结果。
 
@@ -17,6 +17,8 @@
 > 真的假的
 
 三条依次是试写、改稿和固定接龙。[看同一批题加载旧提示词、不加载 Skill、加载精简提示词时各写成什么样](corpus/2026-12-27-skill-test.md)。
+
+[12 月 29 日换题试写](corpus/2026-12-29.md)里有新的主评和接楼。文案库把读者选过的句子放在开头，其余稿件保留「试写」标记。
 
 给一个视频，默认看完热评写一条新主评。想接哪一楼就把那句话贴过来。也可以点固定句式、装傻反串、弹幕、长串和改稿。
 
@@ -50,7 +52,7 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-writer
 
 ## 去哪看的
 
-从 2026 年 12 月 26 日起整理。12 月 27 日做了[先写再看的测试](corpus/2026-12-27.md)，随后重看热评和楼中楼。同日又看了 15 条 B 站视频，记下其中 [10 个楼层](skills/chuanzi-writer/references/field-notes.md#b71)。B 站读了公开主评和楼中楼，抖音读了原视频页面实际显示的「全部评论」区域。旧切片用来理解上下文，近期视频用来看变化。只记录能看见的内容，不推断账号身份或全网热度。
+12 月 29 日读了 43 条 B 站视频的热门主评，另查了 37 个指定楼层，其中 36 个能读到回复。抖音打开了 3 条作品的「全部评论」，只能看到未登录时展示的部分。新笔记从 [B81](skills/chuanzi-writer/references/field-notes.md#b81) 和 [D22](skills/chuanzi-writer/references/field-notes.md#d22) 开始。这里只记录当时看得见的内容。
 
 | 看哪一楼 | 里面发生了什么 | 怎么用 |
 | --- | --- | --- |
@@ -79,11 +81,12 @@ python scripts/chuanzi_cli.py stats
 python scripts/chuanzi_cli.py random --intensity 3
 ```
 
-要读一条 B 站视频当前的公开评论，可用下面两条命令分别看热门页和某一楼。只读首批结果，不需要登录。返回的正文仅供现场参考，别将原始输出入库。[使用说明和抖音读楼方法](skills/chuanzi-writer/references/blind-review.md)。
+第一条命令读 B 站当前热门页。要自己试接一句，用第二条隐藏楼中楼，写完再用第三条对照真实回复。返回的正文仅供现场参考，别将原始输出入库。[使用说明和抖音读楼方法](skills/chuanzi-writer/references/blind-review.md)。
 
 ```bash
 python skills/chuanzi-writer/scripts/read_bilibili.py BV1MbUWzHEzZ
-python skills/chuanzi-writer/scripts/read_bilibili.py BV1MbUWzHEzZ --root 323765998417
+python skills/chuanzi-writer/scripts/read_bilibili.py BV11gxy6eE94 --roots-only
+python skills/chuanzi-writer/scripts/read_bilibili.py BV11gxy6eE94 --root 322667483360
 ```
 
 ## 更新
