@@ -4,6 +4,10 @@
 
 [读者选稿和试写](skills/chuanzi-writer/references/comment-library.md)　·　[回原楼看看](skills/chuanzi-writer/references/field-notes.md)　·　[给 AI 读的 SKILL.md](skills/chuanzi-writer/SKILL.md)　·　[投稿](CONTRIBUTING.md)
 
+[GPT 不听听力，不看阅读原文，只看选项过了四级。](https://www.bilibili.com/video/BV1uMUizWENU/)
+
+> 为什么不让它做完再把正确选项放上去？
+
 [《出师表》，但诸葛亮在用 GPT。](https://www.bilibili.com/video/BV1ZNCwzfEcE/#reply326457331136)楼上扮刘禅，说自己要睡了，明早起来要看北伐结果。
 
 > 第二天一看，是否允许相父访问蜀汉以外的目录？
@@ -16,9 +20,9 @@
 
 > 真的假的
 
-三条依次是试写、改稿和固定接龙。[看同一批题加载旧提示词、不加载 Skill、加载精简提示词时各写成什么样](corpus/2026-12-27-skill-test.md)。
+第一条是给视频写的主评，后三条接楼。四级和两个馒头用的是读者的改稿。[看同一批题加载旧提示词、不加载 Skill、加载精简提示词时各写成什么样](corpus/2026-12-27-skill-test.md)。
 
-[12 月 29 日换题试写](corpus/2026-12-29.md)里有新的主评和接楼。文案库把读者选过的句子放在开头，其余稿件保留「试写」标记。
+[12 月 29 日换题试写](corpus/2026-12-29.md)里有四级原稿，还有学校午餐、理发、程序员孔乙己等新题。文案库把读者选过的句子放在开头，其余稿件保留「试写」标记。
 
 给一个视频，默认看完热评写一条新主评。想接哪一楼就把那句话贴过来。也可以点固定句式、装傻反串、弹幕、长串和改稿。
 
@@ -52,7 +56,9 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-writer
 
 ## 去哪看的
 
-12 月 29 日读了 43 条 B 站视频的热门主评，另查了 37 个指定楼层，其中 36 个能读到回复。抖音打开了 3 条作品的「全部评论」，只能看到未登录时展示的部分。新笔记从 [B81](skills/chuanzi-writer/references/field-notes.md#b81) 和 [D22](skills/chuanzi-writer/references/field-notes.md#d22) 开始。这里只记录当时看得见的内容。
+12 月 29 日第一轮读了 43 条 B 站视频的热门主评，另查了 37 个指定楼层，其中 36 个能读到回复。抖音打开了 3 条作品的「全部评论」，只能看到未登录时展示的部分。笔记从 [B81](skills/chuanzi-writer/references/field-notes.md#b81) 和 [D22](skills/chuanzi-writer/references/field-notes.md#d22) 开始。
+
+第二轮回查了[四级原楼](skills/chuanzi-writer/references/field-notes.md#b101)，另读 26 条 B 站视频的热门主评。选了洗牌、理发、程序员和[学校午餐](skills/chuanzi-writer/references/field-notes.md#b113)等例子。这里只记录当时看得见的内容。
 
 | 看哪一楼 | 里面发生了什么 | 怎么用 |
 | --- | --- | --- |
