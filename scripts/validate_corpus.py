@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate corpus/*.json files and optionally verify generated docs are in sync."""
+"""Validate corpus/*.json and optionally check generated pages and shared skill files."""
 
 from __future__ import annotations
 
@@ -179,7 +179,7 @@ def main() -> int:
     parser.add_argument(
         "--check-sync",
         action="store_true",
-        help="Also verify generated Markdown files match corpus/*.json.",
+        help="Also verify generated pages and shared skill files are in sync.",
     )
     args = parser.parse_args()
 

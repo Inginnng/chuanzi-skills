@@ -24,11 +24,28 @@
 
 ## 装给 AI
 
+两个版本可以单独安装，也能并排使用。按实际使用的模型选一个，同一次写作只加载一版。
+
+| 用哪个 | 适用场景 | WorkBuddy 里输入 |
+| --- | --- | --- |
+| [通用版](skills/chuanzi-writer/SKILL.md) | 想查原楼、翻文案库、试不同写法，或使用还没有专版的模型 | `/chuanzi-writer` |
+| [DeepSeek 版](skills/chuanzi-deepseek/SKILL.md) | 针对 WorkBuddy 的 DeepSeek-V4.1-Flash 试写调整，重点练直接开口、少编剧情和及时收尾 | `/chuanzi-deepseek` |
+
+两个版本共用读取 B 站主评的脚本，写作指令各自维护。专版不会替你切换模型。[看 DeepSeek 同题试写](corpus/deepseek-flash.md)。
+
+安装通用版
+
 ```bash
 npx skills add Inginnng/chuanzi-skills --skill chuanzi-writer
 ```
 
-也可以[下载仓库](https://github.com/Inginnng/chuanzi-skills/archive/refs/heads/main.zip)，把整个 [chuanzi-writer](skills/chuanzi-writer) 文件夹复制到支持 Agent Skills 的工具目录。Codex 可放在 `~/.codex/skills/`，Claude Code 可放在 `~/.claude/skills/`。保留 `references/`，新开会话试用。直接给场景或贴评论就能写，不需要 Python。要看实时热评，需要能访问作品评论区的工具。
+安装 DeepSeek 版
+
+```bash
+npx skills add Inginnng/chuanzi-skills --skill chuanzi-deepseek
+```
+
+也可以[下载仓库](https://github.com/Inginnng/chuanzi-skills/archive/refs/heads/main.zip)，把 [skills](skills) 下选中的整个文件夹复制到工具目录。WorkBuddy 可放在 `~/.workbuddy/skills/`，Codex 可放在 `~/.codex/skills/`，Claude Code 可放在 `~/.claude/skills/`。新开会话试用。直接给场景或贴评论就能写，不需要 Python。要看实时热评，需要能访问作品评论区的工具。
 
 ### 复制一句试试
 

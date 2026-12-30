@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile corpus/*.json into human-readable corpus/INDEX.md and skill references."""
+"""Build the corpus pages and keep standalone skills' shared reader in sync."""
 
 from __future__ import annotations
 
@@ -218,6 +218,9 @@ def render_corpus_index(memes: dict, templates: dict, lexicon: dict, comments: d
 def render_all() -> dict[str, str]:
     memes, templates, lexicon, comments = load_corpus()
     return {
+        "skills/chuanzi-deepseek/scripts/read_bilibili.py": (
+            ROOT / "skills/chuanzi-writer/scripts/read_bilibili.py"
+        ).read_text(encoding="utf-8"),
         "corpus/INDEX.md": render_corpus_index(memes, templates, lexicon, comments),
         "skills/chuanzi-writer/references/field-notes.md": render_field_notes(comments),
         "skills/chuanzi-writer/references/comment-library.md": render_comments(comments),
@@ -245,6 +248,7 @@ def main() -> int:
     outputs = render_all()
     for rel_path, content in outputs.items():
         target = ROOT / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8", newline="\n")
         print(f"[SYNCED] {rel_path}")
 

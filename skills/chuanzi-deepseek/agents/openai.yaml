@@ -1,0 +1,4 @@
+interface:
+  display_name: "串子写手 · DeepSeek"
+  short_description: "适配 DeepSeek 的独立主评写手，从热门评论里找角度，写出一句自然的玩梗评论"
+  default_prompt: "用 $chuanzi-deepseek 看这个视频的热门主评，写一句能单独发的串子文案。只给成稿。"
