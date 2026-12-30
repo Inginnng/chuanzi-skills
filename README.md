@@ -18,6 +18,8 @@
 
 这是读者选中的三条主评。前两条保留原稿，四级用的是读者的改稿。都没有发到视频下面。
 
+[12 月 30 日新试稿](corpus/2026-12-30.md)　从花钱假装上班，到上班假装很忙。七条都附了原视频和网友主评。
+
 给一个视频，默认只看热门主评，再写一句能独立发在视频下面的新评论。[逐条看 26 个视频的热评](corpus/2026-12-29-main.md) · [原稿和改稿](corpus/2026-12-29.md) · [怎么看主评](skills/chuanzi-writer/references/blind-review.md) · [哪些稿子该扔](skills/chuanzi-writer/references/anti-ai-checklist.md)
 
 ## 装给 AI
