@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the corpus pages and keep standalone skills' shared reader in sync."""
+"""Build the corpus pages and sync the shared reader and circle guides."""
 
 from __future__ import annotations
 
@@ -10,6 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_DIR = ROOT / "corpus"
 SKILL_REFS_DIR = ROOT / "skills" / "chuanzi-writer" / "references"
+CIRCLES = {
+    "wangzhe": "王者荣耀",
+    "valorant": "瓦圈",
+    "ai": "AI 圈",
+    "xiaoyuehan": "小约翰可汗",
+}
 
 
 def load_corpus() -> tuple[dict, dict, dict, dict]:
@@ -162,6 +168,11 @@ def render_corpus_index(memes: dict, templates: dict, lexicon: dict, comments: d
         "[热梗用法](../skills/chuanzi-writer/references/memes-catalog.md) · "
         "[句式模板](../skills/chuanzi-writer/references/templates-library.md) · [投稿与更新](../CONTRIBUTING.md)",
         "",
+        "按圈子找梗　" + " · ".join(
+            f"[{title}](../skills/chuanzi-writer/references/circles/{slug}.md)"
+            for slug, title in CIRCLES.items()
+        ),
+        "",
         f"- **热梗词条**　`{len(memes['items'])}` 条（更新于 `{memes.get('updated_at', '')}`）",
         f"- **文案模板**　`{len(templates['items'])}` 套（更新于 `{templates.get('updated_at', '')}`）",
         f"- **备选词**　`{len(lexicon['buzzwords'])}` 个",
@@ -218,6 +229,12 @@ def render_corpus_index(memes: dict, templates: dict, lexicon: dict, comments: d
 def render_all() -> dict[str, str]:
     memes, templates, lexicon, comments = load_corpus()
     return {
+        **{
+            f"skills/chuanzi-deepseek/references/circles/{slug}.md": (
+                SKILL_REFS_DIR / "circles" / f"{slug}.md"
+            ).read_text(encoding="utf-8")
+            for slug in CIRCLES
+        },
         "skills/chuanzi-deepseek/scripts/read_bilibili.py": (
             ROOT / "skills/chuanzi-writer/scripts/read_bilibili.py"
         ).read_text(encoding="utf-8"),

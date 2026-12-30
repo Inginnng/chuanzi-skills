@@ -26,6 +26,10 @@
 
 ## 更新词条与模板
 
+圈内用法在通用版的 [references/circles](skills/chuanzi-writer/references/circles) 维护。每个三级标题写一种用法，给出能认出场面的细节、可替换的句式和可回查的主评。区分常用原话和自己提炼的说法。只在一位 UP 主底下见过的梗，注明适用范围。遇到新说法，先换条视频检查能否用得上。原楼和试写分开留，试写别混进读者选稿。
+
+同步脚本把这几页复制到 DeepSeek 版。新增圈子时，更新 `scripts/sync_skill.py` 的 `CIRCLES`、两版 `SKILL.md` 和 README 的入口。用 `python scripts/chuanzi_cli.py search 磊门` 可以查句式和来源。
+
 - [memes.json](corpus/memes.json) 放梗、别名、语境和试写。保留原有字段 `origin`，只写能说明的语境，别把最早找到的一条当成首创。也可以运行 `python scripts/chuanzi_cli.py add-meme --help`。
 - [templates.json](corpus/templates.json) 放可改写的句式。示例里的动作、胜负关系和角色要说得通。
 - [lexicon.json](corpus/lexicon.json) 放备选用词。它不表示词频排名。

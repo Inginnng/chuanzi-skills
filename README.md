@@ -18,6 +18,19 @@
 
 这是读者选中的三条主评。前两条保留原稿，四级用的是读者的改稿。都没有发到视频下面。
 
+## 按圈子找梗
+
+| 视频里是谁 | 这一页能借什么 |
+| --- | --- |
+| [王者荣耀 · 磊哥、德华](skills/chuanzi-writer/references/circles/wangzhe.md) | 磊门拜师、鸡爪流怕高分、牢玩家找真人、号主查信誉分 |
+| [无畏契约 · 康康、CXY](skills/chuanzi-writer/references/circles/valorant.md) | 康神开播了、同龄人、挑战者和手势、康学做题、队内语音 |
+| [AI 圈](skills/chuanzi-writer/references/circles/ai.md) | 拼尸块、发过程自证、碳基小模型、眩晕瘫坐、模型说话的腔调 |
+| [小约翰可汗](skills/chuanzi-writer/references/circles/xiaoyuehan.md) | 通辽量面积、按周算工期、给小约翰同志定指标、电子榨菜、勋宗传 |
+
+两版都带这四页。给视频链接就能按场景查，也可以点名想玩的梗。每页有原楼、适合开口的时机和能换词的句式。看到「〈 〉」就把里面的提示换成本期的细节。
+
+[看四个圈子的 14 道试写](corpus/2026-12-30-circles.md)　两轮 WorkBuddy DeepSeek 原稿、另写的版本和网友主评分开放。
+
 [12 月 30 日新试稿](corpus/2026-12-30.md)　从花钱假装上班，到上班假装很忙。七条都附了原视频和网友主评。
 
 给一个视频，默认只看热门主评，再写一句能独立发在视频下面的新评论。[逐条看 26 个视频的热评](corpus/2026-12-29-main.md) · [原稿和改稿](corpus/2026-12-29.md) · [怎么看主评](skills/chuanzi-writer/references/blind-review.md) · [哪些稿子该扔](skills/chuanzi-writer/references/anti-ai-checklist.md)
@@ -50,6 +63,10 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-deepseek
 ### 复制一句试试
 
 ```text
+/chuanzi-deepseek 磊哥打鸡爪流，评分刚压下去，结算拿了团队之光。用磊门弟子的口气发一条主评，只给文案。
+```
+
+```text
 用 $chuanzi-writer 看看 https://www.bilibili.com/video/BV1FnC2ztE2V/ 现在的热评，给视频另写一条主评。只给文案。
 ```
 
@@ -67,7 +84,9 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-deepseek
 
 ## 去哪看的
 
-最新一轮只看独立主评。复查 26 条 B 站视频，六道试写题最多翻三页，另 20 条看首批。置顶和配图分开看。[采样记录](corpus/2026-12-29-main.md)里能回到每条视频的原评论。
+12 月 30 日整理圈内梗时，采到 50 条 B 站视频的公开文字主评，另复用了早前记下的 B 站和抖音例子。四页里的链接指向现场，尖括号句式是按语境提炼的写法。[试写记录](corpus/2026-12-30-circles.md)附了题面和取样限制。
+
+12 月 29 日复查 26 条 B 站视频，六道试写题最多翻三页，另 20 条看首批。置顶和配图分开看。[采样记录](corpus/2026-12-29-main.md)里能回到每条视频的原评论。
 
 12 月 29 日第一轮读了 43 条 B 站视频的热门主评，另查了 37 个指定楼层，其中 36 个能读到回复。抖音打开了 3 条作品的「全部评论」，只能看到未登录时展示的部分。笔记从 [B81](skills/chuanzi-writer/references/field-notes.md#b81) 和 [D22](skills/chuanzi-writer/references/field-notes.md#d22) 开始。
 
@@ -95,6 +114,8 @@ npx skills add Inginnng/chuanzi-skills --skill chuanzi-deepseek
 
 ```bash
 python scripts/chuanzi_cli.py search 手势
+python scripts/chuanzi_cli.py search 磊门
+python scripts/chuanzi_cli.py search 通辽周
 python scripts/chuanzi_cli.py search B08
 python scripts/chuanzi_cli.py stats
 python scripts/chuanzi_cli.py random --intensity 3

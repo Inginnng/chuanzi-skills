@@ -6,6 +6,8 @@
 
 [热梗用法](../skills/chuanzi-writer/references/memes-catalog.md) · [句式模板](../skills/chuanzi-writer/references/templates-library.md) · [投稿与更新](../CONTRIBUTING.md)
 
+按圈子找梗　[王者荣耀](../skills/chuanzi-writer/references/circles/wangzhe.md) · [瓦圈](../skills/chuanzi-writer/references/circles/valorant.md) · [AI 圈](../skills/chuanzi-writer/references/circles/ai.md) · [小约翰可汗](../skills/chuanzi-writer/references/circles/xiaoyuehan.md)
+
 - **热梗词条**　`16` 条（更新于 `2026-12-29`）
 - **文案模板**　`17` 套（更新于 `2026-12-27`）
 - **备选词**　`24` 个

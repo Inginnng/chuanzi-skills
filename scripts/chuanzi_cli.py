@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_DIR = ROOT / "corpus"
+CIRCLE_DIR = ROOT / "skills/chuanzi-writer/references/circles"
 
 
 def load_json(name: str) -> dict:
@@ -38,6 +39,7 @@ def cmd_stats(_: argparse.Namespace) -> int:
     print(f"Memes:     {len(memes['items'])} (updated {memes.get('updated_at')})")
     print(f"Templates: {len(templates['items'])} (updated {templates.get('updated_at')})")
     print(f"Buzzwords: {len(lexicon['buzzwords'])}")
+    print(f"Circles:   {len(list(CIRCLE_DIR.glob('*.md')))} guides")
     return 0
 
 
@@ -48,6 +50,17 @@ def cmd_search(args: argparse.Namespace) -> int:
 
     print(f"=== Search: {args.query} ===")
     hits = 0
+    circle_query = q.replace(" ", "").removesuffix("圈")
+    for path in sorted(CIRCLE_DIR.glob("*.md")):
+        intro, *sections = path.read_text(encoding="utf-8").split("\n### ")
+        name = intro.splitlines()[0].lstrip("# ")
+        whole_guide = (circle_query and circle_query in name.lower().replace(" ", "")) or q == path.stem
+        for section in sections:
+            if whole_guide or q in section.lower() or q in intro.lower():
+                title, _, body = section.strip().partition("\n")
+                print(f"[圈内梗 · {name}] {title}")
+                print(body.strip())
+                hits += 1
     comments = load_json("comments.json")
     for item in comments["items"]:
         if q not in json.dumps(item, ensure_ascii=False).lower():
@@ -138,7 +151,7 @@ def main() -> int:
 
     sub.add_parser("stats", help="查看文案库统计")
 
-    p_search = sub.add_parser("search", help="按关键词或观察编号搜索文案、原楼、梗和模板")
+    p_search = sub.add_parser("search", help="按关键词或观察编号搜索圈内梗、文案、原楼和模板")
     p_search.add_argument("query", help="搜索词（如 康神 / 以下犯上 / 挑战者 / 理中客）")
 
     p_rand = sub.add_parser("random", help="随机抽签一组热梗+模板灵感")

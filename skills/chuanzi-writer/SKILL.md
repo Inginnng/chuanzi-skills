@@ -14,6 +14,12 @@ description: >-
 
 找几条不同的人都在讲的事，再找一句别人没想到的说法。比如学校午餐，标题问能不能按时，大家却羡慕小学生吃到了名厨的菜。只看标题，容易忙着给后厨争取时间。
 
+## 认得出圈子，先翻这一页
+
+[王者荣耀、磊哥、德华](references/circles/wangzhe.md) · [无畏契约、康康、CXY](references/circles/valorant.md) · [AI、瘫坐眩晕](references/circles/ai.md) · [小约翰可汗、通辽](references/circles/xiaoyuehan.md)
+
+只读命中的页。先想老观众看见这一幕会脱口而出哪半句，再拿本期独有的细节接下去。熟梗也可以只借一句开头、一个称呼或一套计量单位。用户点名就玩指定的梗。没点名时，拿它和一句自由发挥的比，梗跟画面没关系就撤掉。小圈子里好用的称呼别往整个分区套。
+
 ## 读者留下的三条主评
 
 [孔乙己当程序员](references/field-notes.md#b106)
