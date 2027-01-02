@@ -25,3 +25,9 @@
 借号、放狠话、打完看结算时，听清说的是哪种分。赛前说打掉别人的分，赛后再问「华哥，说好的〈目标〉，怎么掉的是〈另一种分〉」「号主，你〈先检查一件东西〉」。借号要有题面依据。别把观众编的扣分经过当赛事实录。
 
 [哪吒放话](https://www.bilibili.com/video/BV1u3ewzWEEV/#reply273267062128) · [标准结局报战绩](https://www.bilibili.com/video/BV1u3ewzWEEV/#reply273254920352)
+
+### 两只沈梦溪 · 逗号也念出来
+
+二溪的后羿视频下，老观众连英雄台词中间的「逗号」也打出来。两期用的台词不同。能套的是「〈上半句〉逗号〈下半句〉」，这是从主评归纳的写法。先核准原句。只在这位 UP 的语境里用，别给每条王者视频都加个逗号。
+
+[旧作里念箭矢那句](https://www.bilibili.com/video/BV1KT411G7Pc/#reply119329078784) · [新作里念挥剑那句](https://www.bilibili.com/video/BV1mQ2YzzEKF/#reply328733519904) · [同页还有人召集老观众](https://www.bilibili.com/video/BV1mQ2YzzEKF/#reply324845331249)
